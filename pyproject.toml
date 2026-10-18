@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kordugum-degil-gordugum"
-version = "2.0.0"
-description = "İnsanlığı birleştiren sevgi, empati ve anti-ırkçılık felsefesi ve algoritmaları"
+version = "2.2.0"
+description = "İnsanlığı birleştiren sevgi, empati, anti-ırkçılık ve Şiddetsiz İletişim (NVC) algoritmaları"
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "Universal-Love & No-Hate License" }
@@ -16,6 +16,9 @@ keywords = [
   "anti-racism",
   "empathy",
   "unity",
+  "nonviolent-communication",
+  "nvc",
+  "restorative-justice",
   "nlp",
   "humanity",
   "peace",

@@ -13,12 +13,14 @@
 ---
 
 [![CI - Gönül Testleri](https://github.com/bahattinyunus/Kordugum-Degil-Gordugum/actions/workflows/ci.yml/badge.svg)](https://github.com/bahattinyunus/Kordugum-Degil-Gordugum/actions/workflows/ci.yml)
+![Versiyon](https://img.shields.io/badge/Versiyon-v2.2.0-gold.svg)
 ![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue.svg)
+![NVC & Diyalog](https://img.shields.io/badge/%C5%9Eiddetsiz%20%C4%B0leti%C5%9Fim-NVC%204--Step-purple.svg)
 ![Diller](https://img.shields.io/badge/D%C3%BCnya%20Dilleri-24%20Dil-purple.svg)
 ![Bilgeler](https://img.shields.io/badge/Bilgelik%20Ar%C5%9Fivi-16%20D%C3%BC%C5%9F%C3%BCn%C3%BCr-gold.svg)
 ![Lisans](https://img.shields.io/badge/Lisans-Universal--Love-green.svg)
 ![Sıfır Bağımlılık](https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-S%C4%B1f%C4%B1r%20(Pure%20Python)-brightgreen.svg)
-![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20CLI%20%7C%20Offline-orange.svg)
+![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20REST%20API%20%7C%20CLI-orange.svg)
 
 ---
 
@@ -382,8 +384,9 @@ Biz bu gidişata karşı **"Teknolojik İnsancıllık" (Techno-Humanism)** harek
 │  • Dehumanization     │                         │  • Sevgi & Muhabbet   │
 │  • Xenophobia         │                         │  • Birlik & Tevhid    │
 │  • Stereotyping       │                         │  • Barış & Adalet     │
-│  • Subtle Bias        │                         │  • Paylaşım & Sofra   │
-│  ==> Önyargı Skoru    │                         │  ==> Gönül Endeksi    │
+│  • Subtle Bias        │                         │  • İnsan Onuru & Hak  │
+│  • Span Indexing      │                         │  • Ekolojik Birlik    │
+│  ==> Önyargı Skoru    │                         │  ==> 8 Boyutlu Radar  │
 └───────────┬───────────┘                         └───────────┬───────────┘
             │                                                 │
             └────────────────────────┬────────────────────────┘
@@ -392,22 +395,33 @@ Biz bu gidişata karşı **"Teknolojik İnsancıllık" (Techno-Humanism)** harek
                   ┌─────────────────────────────────────┐
                   │        empathy_generator.py         │
                   │   • Türkçe Ses & Ek Uyumu           │
-                  │   • Ayrıştırıcı İfade Onarımı       │
-                  │   • Gönül Esintisi Entegrasyonu     │
+                  │   • Çok Dilli Onarım (DE/ES/FR/TR)  │
+                  │   • 3 Katmanlı Reframing            │
+                  └──────────────────┬──────────────────┘
+                                     │
+                                     ▼
+                  ┌─────────────────────────────────────┐
+                  │        nvc_transformer.py           │
+                  │   • Marshall Rosenberg NVC Modeli   │
+                  │   • 1. Gözlem (Observation)         │
+                  │   • 2. Duygu (Feeling)              │
+                  │   • 3. İhtiyaç (Universal Need)     │
+                  │   • 4. Rica / Onarıcı Köprü         │
                   └──────────────────┬──────────────────┘
                                      │
                                      ▼
                   ┌─────────────────────────────────────┐
                   │       wisdom_recommender.py         │
-                  │   • Bağlamsal Hikmet & Şiir         │
-                  │   • 16 Bilge Arşivinden Eşleme      │
+                  │   • 16 Bilge Külliyatı & Eşleme     │
+                  │   • Günün Gönül Hikmeti             │
+                  │   • Dinamik Arşiv Okuyucu           │
                   └──────────────────┬──────────────────┘
                                      │
                                      ▼
                   ┌─────────────────────────────────────┐
                   │          ŞİFALANMIŞ SONUÇ           │
                   │ "Kardeşlerimiz hürmete layıktır..." │
-                  │  Makam: Gönül Güneşi | Skor: 100    │
+                  │  Makam: Gönül Güneşi | NVC Köprüsü  │
                   └─────────────────────────────────────┘
 ```
 
@@ -436,11 +450,12 @@ python web/serve.py
 > Herhangi bir sunucu çalıştırmadan da doğrudan [`web/index.html`](web/index.html) dosyasını çift tıklayarak Chrome, Firefox, Safari veya Edge tarayıcınızda açabilirsiniz. Node.js, npm veya harici CDN gerektirmez; tamamen saf HTML5/CSS3/JavaScript ile inşa edilmiştir!
 
 ### Web Portalı Ekranları:
-1. **⚡ Canlı Gönül Terminali:** Metin kutusu, renkli skor barları, anında empatik dönüşüm ve bilge tavsiyesi.
-2. **🕊️ Bilgelik Arşivi:** 16 bilge düşünürün kökeni, temel felsefesi ve aforizma kartları.
-3. **📜 Adalet Şiirleri:** Yunus Emre'den Maya Angelou'ya dünya barış şiirleri antolojisi.
-4. **🌍 Dünya Dilleri:** 24 dilde "Biz Biriz" mesajı, orijinal yazı tipi ve seslenişi.
-5. **📖 İnsan Hikâyeleri:** Ayrımcılığın sofrada, trende ve fırında sevgiyle kırıldığı gerçek anlar.
+1. **⚡ Canlı Gönül Terminali:** Metin kutusu, renkli skor barları, anında empatik dönüşüm, Web Audio Huzur Zili (Peace Chime), 8 boyutlu radar kırılımı ve bilge rehberliği.
+2. **🕊️ Şiddetsiz İletişim (NVC):** Marshall Rosenberg'in 4 adımlı (Gözlem, Duygu, İhtiyaç, Rica) interaktif çatışma çözümleme motoru ve hazır senaryo şablonları.
+3. **📜 Bilgelik Arşivi:** 16 bilge düşünürün kökeni, temel felsefesi, anlık arama ve kıta bazlı filtreleme (Anadolu, Afrika, Amerika, Asya, Avrupa).
+4. **🌿 Adalet Şiirleri:** Yunus Emre'den Maya Angelou'ya dünya barış şiirleri antolojisi ve arama motoru.
+5. **🌍 Dünya Dilleri:** 24 dilde "Biz Biriz" sevgi matrisi ve anlık dil arama filtresi.
+6. **📖 İnsan Hikâyeleri:** Ayrımcılığın sofrada, trende ve fırında sevgiyle kırıldığı gerçek iyileşme anları.
 
 ---
 
@@ -452,11 +467,12 @@ python web/serve.py
 
 ### 1. `Logic-of-Unity/` (Birliğin Mantığı)
 
-* [**`bias_detector.py`**](Logic-of-Unity/bias_detector.py): Çok dilli regex yakalama mantığı (`re.finditer`), 4 ağırlıklı kategori ve normalize edilmiş şiddet skoru (0-100).
-* [**`empathy_generator.py`**](Logic-of-Unity/empathy_generator.py): Türkçe ve yabancı dillerdeki morfolojik ses uyumunu koruyarak sert dili sevgi diline dönüştüren kurallar dizgesi.
-* [**`unity_analyzer.py`**](Logic-of-Unity/unity_analyzer.py): 6 boyutta köprü kelime sıklığı ve kategori çeşitliliği çarpanı ile Gönül Endeksi hesaplama.
-* [**`wisdom_recommender.py`**](Logic-of-Unity/wisdom_recommender.py): Metindeki konuyu analiz ederek kadim bilgelerden ve şiirlerden ilaç niteliğinde sözler getiren tavsiye motoru.
-* [**`gonul_terminali.py`**](Logic-of-Unity/gonul_terminali.py): Renkli CLI görselleştirmesi, interaktif REPL konsolu ve JSON veri boru hattı.
+* [**`bias_detector.py`**](Logic-of-Unity/bias_detector.py): Çok dilli regex yakalama mantığı (`re.finditer`), 6 ağırlıklı kategori, karakter konumu indeksleme (spans) ve normalize edilmiş şiddet skoru (0-100).
+* [**`empathy_generator.py`**](Logic-of-Unity/empathy_generator.py): Türkçe, İngilizce, Fransızca, Almanca ve İspanyolca ses ve morfoloji uyumuyla sert dili şefkat diline dönüştüren 3 katmanlı reframing kuralları.
+* [**`nvc_transformer.py`**](Logic-of-Unity/nvc_transformer.py): Marshall Rosenberg'in Şiddetsiz İletişim (NVC) felsefesiyle çatışmalı ifadeleri Gözlem, Duygu, Evrensel İhtiyaç ve Rica ekseninde onaran diyalog motoru.
+* [**`unity_analyzer.py`**](Logic-of-Unity/unity_analyzer.py): 8 boyutta (Sevgi, Birlik, Kardeşlik, Hoşgörü, Paylaşım, Adalet, İnsan Onuru, Ekolojik Birlik) köprü kelime sıklığı ve çeşitlilik primli radar analizi.
+* [**`wisdom_recommender.py`**](Logic-of-Unity/wisdom_recommender.py): 16 bilge düşünürü `Wisdom-Archive` markdown dosyalarından dinamik okuyan, günün hikmetini üreten ve metne özel bilge tavsiyesi getiren motor.
+* [**`gonul_terminali.py`**](Logic-of-Unity/gonul_terminali.py): Renkli CLI görselleştirmesi, NVC dönüştürücü, bilge sorgulama, günün sözü, interaktif REPL konsolu ve REST API entegrasyonu.
 
 ---
 
@@ -528,6 +544,7 @@ python web/serve.py
 1. [**`anonim-tren-hikayesi.md`**](stories/anonim-tren-hikayesi.md): Ankara Garı'nda fısıltılarla başlayan yabancılaşmayı kıran tek bir samimi soru: *"Bu tren ne kadar geç kalır sizce?" — "Bilmiyorum, ama beraber beklersek daha kolay geçer."*
 2. [**`zeytin-dalini-uzatmak.md`**](stories/zeytin-dalini-uzatmak.md): Ege'de birbirine yabancı gözlerle bakan iki komşunun, Hatice Teyze'nin bir tepsi sıcak ekmeği ve zeytin tabağıyla inşa ettiği yıkılmaz gönül köprüsü.
 3. [**`sinirlarin-otesindeki-ekmek.md`**](stories/sinirlarin-otesindeki-ekmek.md): Gaziantep'te dondurucu bir kış günü, parası yetmeyen mülteci anne ve çocuğa ekmeğini helal eden fırıncı Mehmet Usta'nın tercümansız merhameti.
+4. [**`sofranin-bereketi.md`**](stories/sofranin-bereketi.md): Kars-Erzurum yaylalarında arabası bozulan yolculara kapısını ve sıcacık çorbasını açan bir ninenin evrensel misafirperverliği: *"Sofra kurulduğunda kimlik sorulmaz; aç olan doyrulur, yorulan dinlendirilir."*
 
 ---
 
@@ -536,26 +553,36 @@ python web/serve.py
 Gönül Terminali; hem otomatik betiklerde hem de komut satırında interaktif olarak çalışacak şekilde zenginleştirilmiştir:
 
 ```bash
-# 1. Tam analiz, empatik onarım ve bilge rehberliği
+# 1. Tam analiz, empatik onarım, NVC köprüsü ve bilge rehberliği
 python Logic-of-Unity/gonul_terminali.py --hepsi "yabancılar ve barbarlar burada istenmiyor"
 
-# 2. Canlı interaktif REPL konsolu
+# 2. Şiddetsiz İletişim (NVC) 4 adımlı onarıcı dönüşüm
+python Logic-of-Unity/gonul_terminali.py --nvc "sen her zaman böylesin hiçbir şeyi dinlemiyorsun"
+
+# 3. Günün Gönül Hikmeti ve Bilge Öğüdü
+python Logic-of-Unity/gonul_terminali.py --gunun-sozu
+
+# 4. 16 Bilgenin Külliyatı ve Detaylı Sorgulama
+python Logic-of-Unity/gonul_terminali.py --bilgeler
+python Logic-of-Unity/gonul_terminali.py --bilge "Nelson Mandela"
+
+# 5. Canlı interaktif REPL konsolu
 python Logic-of-Unity/gonul_terminali.py --interaktif
 
-# 3. Yalnızca Birlik & Gönül Endeksi ölçümü
+# 6. Yalnızca Birlik & Gönül Endeksi ölçümü (8 Boyutlu Radar)
 python Logic-of-Unity/gonul_terminali.py --birlik "Biz sevgiyle, adaletle ve kardeşlikle bir sofra kuracağız"
 
-# 4. Yalnızca Önyargı Tespiti
+# 7. Yalnızca Önyargı Tespiti
 python Logic-of-Unity/gonul_terminali.py --analiz "onlar hep böyle zaten belliydi"
 
-# 5. Yalnızca Empatik Sevgi Dili Dönüşümü
+# 8. Yalnızca Empatik Sevgi Dili Dönüşümü
 python Logic-of-Unity/gonul_terminali.py --donustur "barbarlar ve yabancılar defolun"
 
-# 6. Konuya göre bilge sözü getirme
-python Logic-of-Unity/gonul_terminali.py --hikmet "nefret"
-
-# 7. JSON formatında veri çıktısı (API, Webhook veya CI için)
+# 9. JSON formatında veri çıktısı (REST API / CI boru hatları için)
 python Logic-of-Unity/gonul_terminali.py --json --hepsi "birlik ve sevgi"
+
+# 10. Web Portalı ve REST API'yi tek komutla başlatma
+python Logic-of-Unity/gonul_terminali.py --web 8080
 ```
 
 ---
@@ -565,17 +592,16 @@ python Logic-of-Unity/gonul_terminali.py --json --hepsi "birlik ve sevgi"
 Repomuzdaki tüm mantık modülleri, sıfır harici paket bağımlılığıyla standart `unittest` altyapısı üzerinden test edilmektedir:
 
 ```bash
-# Test koşum betiğini çalıştırın
+# Test koşum betiğini çalıştırın (25 kapsamlı birim testi)
 python run_tests.py
 ```
 
 Test kapsamı:
-* `test_clean_text`: Temiz metinlerin sıfır hata ve sıfır skorla geçmesi.
-* `test_toxic_text_detection`: Çok dilli nefret kalıplarının eksiksiz tespiti.
-* `test_turkish_plural_transformation`: Türkçe ses uyumunun doğru işletilmesi (`yabancılar` $\rightarrow$ `misafirler`).
-* `test_high_unity_text`: 6 boyutlu birlik kelimelerinin ve çeşitlilik priminin doğrulanması.
-* `test_multilingual_bridges`: İngilizce ve diğer dillerdeki köprülerin analizi.
-* `test_wisdom_recommender`: Tematik etiket ve anahtar kelime eşleşmelerinin doğrulanması.
+* `TestBiasDetector`: Temiz metin doğrulaması, çok dilli nefret kalıpları (TR, EN, DE, ES), span konum indeksleme.
+* `TestEmpathyGenerator`: Türkçe ses ve çoğul uyumu (`yabancılar` $\rightarrow$ `misafirler`), yabancı dil dönüştürücüler, 3 katmanlı reframing.
+* `TestUnityAnalyzer`: 8 boyutlu birlik köprüsü kelimeleri, çok dillilik ve kategori çeşitliliği çarpanı.
+* `TestWisdomRecommender`: 16 bilgenin eksiksiz mevcudiyeti, günün sözü determinizmi, etiket ve metin bazlı arama motoru.
+* `TestNVCTransformer`: Suçlama/çatışma tespiti, Marshall Rosenberg 4 adımlı (Gözlem, Duygu, İhtiyaç, Rica) diyalog inşası.
 
 ---
 

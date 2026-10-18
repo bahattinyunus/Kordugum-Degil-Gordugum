@@ -1,11 +1,20 @@
 """
 Birlik ve Gönül Endeksi Analiz Aracı (Unity Analyzer).
 Metindeki birleştirici, kucaklayıcı ve şefkatli 'Gönül Köprüleri'ni çok dilli
-olarak analiz eder ve kapsamlı bir Gönül Skoru hesaplar.
+olarak analiz eder, 8 temel boyutta radar kırılımı ve kapsamlı bir Gönül Skoru hesaplar.
 """
 
 import re
+import sys
 from typing import Dict, Any, List
+
+# Windows terminali için UTF-8 ayarla
+if sys.platform == "win32":
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
 
 UNITY_DIMENSIONS = {
@@ -21,7 +30,8 @@ UNITY_DIMENSIONS = {
         r"\bamour\w*\b",
         r"\bamor\w*\b",
         r"\bliebe\w*\b",
-        r"\bmahabbah\b"
+        r"\bmahabbah\b",
+        r"\bhez\b"
     ],
     "Birlik & Tevhid": [
         r"\bbirlik\w*\b",
@@ -37,7 +47,8 @@ UNITY_DIMENSIONS = {
         r"\bunidad\w*\b",
         r"\beinheit\b",
         r"\bubuntu\b",
-        r"\bwahda\b"
+        r"\bwahda\b",
+        r"\byek\b"
     ],
     "Kardeşlik & Dayanışma": [
         r"\bkardeş\w*\b",
@@ -51,7 +62,8 @@ UNITY_DIMENSIONS = {
         r"\bsolidarity\b",
         r"\bfraternité\w*\b",
         r"\bsolidaridad\b",
-        r"\bbrüderlichkeit\b"
+        r"\bbrüderlichkeit\b",
+        r"\buhuvvet\b"
     ],
     "Hoşgörü & Empati": [
         r"\bhoşgörü\w*\b",
@@ -64,7 +76,8 @@ UNITY_DIMENSIONS = {
         r"\bunderstanding\b",
         r"\btolérance\b",
         r"\btolerancia\b",
-        r"\bverständnis\b"
+        r"\bverständnis\b",
+        r"\btasamuh\b"
     ],
     "Paylaşım & Cömertlik": [
         r"\bpaylaş\w*\b",
@@ -76,7 +89,8 @@ UNITY_DIMENSIONS = {
         r"\bsharing\b",
         r"\bpartage\w*\b",
         r"\bcompartir\b",
-        r"\bteilen\b"
+        r"\bteilen\b",
+        r"\bhospitality\b"
     ],
     "Barış & Adalet": [
         r"\bbarış\w*\b",
@@ -90,7 +104,38 @@ UNITY_DIMENSIONS = {
         r"\bpaix\b",
         r"\bpaz\b",
         r"\bfrieden\b",
-        r"\bsalam\b"
+        r"\bsalam\b",
+        r"\bshanti\b",
+        r"\bnamaste\b"
+    ],
+    "İnsan Onuru & Eşitlik": [
+        r"\bonur\w*\b",
+        r"\bhaysiyet\w*\b",
+        r"\beşit\w*\b",
+        r"\bhakkaniyet\w*\b",
+        r"\bdignity\b",
+        r"\bequality\b",
+        r"\bequal\b",
+        r"\bdignité\b",
+        r"\bdignidad\b",
+        r"\bwürde\b",
+        r"\bkarama\b"
+    ],
+    "Ortak Gelecek & Ekolojik Birlik": [
+        r"\bortak gelecek\b",
+        r"\byarınlar\b",
+        r"\bortak yuva\w*\b",
+        r"\byeryüzü\b",
+        r"\btabiat\w*\b",
+        r"\bevrensel\b",
+        r"\bfuture\b",
+        r"\bshared home\b",
+        r"\bearth\b",
+        r"\bplanet\b",
+        r"\bbiosphere\b",
+        r"\bavenir\b",
+        r"\btierra\b",
+        r"\bzukunft\b"
     ]
 }
 
@@ -103,18 +148,20 @@ def analyze_unity(text: str) -> Dict[str, Any]:
         text: Analiz edilecek metin.
         
     Returns:
-        dict: unity_score (0-100), bridges detayı, bridge_diversity, level ve mesaj.
+        dict: unity_score (0-100), bridges detayı, bridge_diversity, radar kırılımı, level ve mesaj.
     """
     if not text or not isinstance(text, str):
         return {
             "unity_score": 0,
             "bridge_diversity": 0,
             "bridges": {},
+            "dimensions_radar": {cat: 0 for cat in UNITY_DIMENSIONS},
             "level": "Toprak Bekliyor",
             "message": "Analiz edilecek bir metin girilmedi."
         }
 
     bridges_found: Dict[str, List[str]] = {}
+    dimensions_radar: Dict[str, int] = {}
     total_matches = 0
 
     for category, patterns in UNITY_DIMENSIONS.items():
@@ -127,6 +174,9 @@ def analyze_unity(text: str) -> Dict[str, Any]:
         if matched_tokens:
             bridges_found[category] = sorted(list(set(matched_tokens)))
             total_matches += len(matched_tokens)
+            dimensions_radar[category] = min(100, len(matched_tokens) * 35)
+        else:
+            dimensions_radar[category] = 0
 
     diversity = len(bridges_found)
 
@@ -154,22 +204,20 @@ def analyze_unity(text: str) -> Dict[str, Any]:
         "unity_score": unity_score,
         "bridge_diversity": diversity,
         "bridges": bridges_found,
+        "dimensions_radar": dimensions_radar,
         "level": level,
         "message": message
     }
 
 
 if __name__ == "__main__":
-    samples = [
-        "Biz sevgiyle, dostlukla ve bütün canlarla barış içinde bir dünya kuracağız. Her soframızı paylaşırız.",
-        "Nefret değil, hoşgörü, adalet ve kardeşlik bizi kurtaracak. We believe in unity and peace.",
-        "Sıradan bir masa ve sandalye.",
-        "Ubuntu: Ben, biz olduğumuz için varım."
-    ]
-
-    for s in samples:
-        res = analyze_unity(s)
-        print(f"Metin: {s}")
-        print(f"Skor: {res['unity_score']}/100 | Seviye: {res['level']} | Çeşitlilik: {res['bridge_diversity']}/6")
-        print(f"Köprüler: {res['bridges']}")
-        print(f"Mesaj: {res['message']}\n")
+    test_text = (
+        "Biz sevgiyle, dostlukla ve bütün canlarla barış içinde bir dünya kuracağız. "
+        "Soframızı paylaşırız, her insanın onuru ve geleceği bizimdir."
+    )
+    res = analyze_unity(test_text)
+    print(f"Skor: {res['unity_score']}/100 | Makam: {res['level']}")
+    print(f"Çeşitlilik: {res['bridge_diversity']}/8 Boyut")
+    print("Tespit Edilen Köprüler:")
+    for cat, words in res["bridges"].items():
+        print(f"  • {cat}: {', '.join(words)}")
