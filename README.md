@@ -650,3 +650,7 @@ Biz bu satırları okuyan, bu koda katkı sunan ve bu davaya gönül verenler ol
 ### ⚖️ Lisans
 Bu proje **No-Hate (Nefret-Yok)** ve **Universal-Love (Evrensel Aşk)** lisansıyla korunmaktadır.  
 Bu repository içindeki her fikir, her kelime ve her kod; insanlığın ortak vicdan mirasıdır. Hiçbir telif, patent ya da sınır bu sevgiyi hapsedemez.
+
+<p align="center">
+  <sub>Design by <strong>Arat Dynamics</strong></sub>
+</p>
